@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerPath AI – My Career Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030305;--or:#ff7a1a;--gr:#2bff88;--bl:#19b8ff;--txt:#f1f3ff;--mut:#8f95b5;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -10%,#0b2a3a,#030305 60%);background-attachment:fixed;color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.logo{font-family:Sora,sans-serif}a{color:inherit;text-decoration:none}
+.g{background:linear-gradient(90deg,var(--or),var(--gr) 55%,var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(3,3,5,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-1px}
+nav div{display:flex;gap:20px;font-size:14px;color:var(--mut);flex-wrap:wrap}nav div a:hover{color:var(--txt)}
+section{max-width:1150px;margin:auto;padding:60px 5vw 20px}
+.tag{font:600 12px Sora;letter-spacing:3px;text-transform:uppercase;color:var(--or)}
+h2{font-weight:300;font-size:clamp(26px,4vw,40px);letter-spacing:-1px;margin:6px 0 10px}h2 b{font-weight:800}
+.sub{color:var(--mut);margin-bottom:24px;max-width:600px;font-size:15px}
+.card{background:#0a0b12;border:1px solid var(--line);border-radius:22px;padding:24px}
+.btn{border:0;cursor:pointer;padding:12px 26px;border-radius:99px;font:600 14px Sora;background:var(--bl);color:#00131c;box-shadow:0 0 26px -6px var(--bl);transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn.o{background:#000;color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{cursor:pointer;user-select:none;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;transition:.2s;display:flex;gap:8px;align-items:center;color:var(--txt);font-family:inherit}
+.chip i{font-style:normal;font-size:11px;color:var(--mut)}
+.chip.on{background:var(--or);border-color:var(--or);color:#1a0a00}.chip.on i{color:#1a0a00}
+.l1{border-color:var(--or)}.l2{border-color:var(--bl)}.l3{background:linear-gradient(135deg,var(--gr),var(--bl));border-color:transparent;color:#00150a}.l3 i{color:#00150a}
+.hint{font-size:13px;color:var(--mut);margin-top:14px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);padding:12px 16px;border-radius:12px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--bl)}select option{background:#14142a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.cc{cursor:pointer;display:flex;gap:16px;align-items:center;transition:.3s;border-radius:22px;background:#0a0b12;border:1px solid var(--line);padding:20px}
+.cc:hover,.cc.sel{border-color:var(--bl);box-shadow:0 0 34px -12px var(--bl);transform:translateY(-3px)}
+.ring{--p:0;width:80px;height:80px;border-radius:50%;flex:none;background:conic-gradient(var(--or),var(--gr),var(--bl) calc(var(--p)*1%),rgba(255,255,255,.08) 0);display:grid;place-items:center}
+.ring span{width:64px;height:64px;border-radius:50%;background:#05060b;display:grid;place-items:center;font:800 18px Sora}
+.cc h3{font-size:16px}.cc small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.ok{color:var(--gr)}.bad{color:var(--or)}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}@media(max-width:800px){.row{grid-template-columns:1fr}}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 14px}.bar div{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--or),var(--gr),var(--bl));transition:width .6s}
+.gap li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pr{font-size:12px;padding:2px 10px;border-radius:99px;background:rgba(255,122,26,.15);color:var(--or);white-space:nowrap}
+.phase h3{font-size:15px;color:var(--bl);margin:16px 0 8px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:14px;background:rgba(255,255,255,.03)}
+.task input{width:18px;height:18px;margin-top:3px;accent-color:var(--gr);flex:none}.task.done span{text-decoration:line-through;opacity:.5}.task a{color:var(--bl);font-size:12px;margin-left:6px}
+.fb{margin-top:16px;padding:16px;border-radius:14px;background:rgba(25,184,255,.08);border:1px solid rgba(25,184,255,.35);font-size:14px;display:none}
+.hist{font-size:13px;color:var(--mut);margin-top:14px}.hist div{padding:6px 0;border-bottom:1px solid var(--line)}
+.acct{margin-bottom:20px;padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.acct form{display:grid;gap:10px;max-width:340px;margin-top:12px}
+.acct .msg{font-size:13px;margin-top:8px;color:var(--or)}
+.acct .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.err{padding:14px;border-radius:12px;background:rgba(255,122,26,.12);border:1px solid var(--or);margin:20px 5vw;display:none}
+footer{text-align:center;padding:50px;color:var(--mut);font-size:13px}
+@media print{nav,#pick,#interview,.noprint{display:none}body{background:#fff;color:#000}.card{border:1px solid #ccc;background:#fff}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="/">Career<span class="g">Path</span> AI</a>
+<div><span id="hi" style="color:var(--gr)"></span><a href="#pick">Field</a><a href="#matches">Careers</a><a href="#gap">Skill gap</a><a href="#roadmap">Roadmap</a><a href="#interview">Interview</a><a href="#report">Report</a></div></nav>
+<div class="err" id="err">Could not reach the server. Start it with <b>python app.py</b> and open this page from <b>127.0.0.1:5000/app.html</b>.</div>
+
+<section id="pick">
+<div class="tag">Step 1</div><h2>Choose your <b class="g">field of study</b></h2>
+<div class="card"><div class="acct" id="acct"></div>
+<input id="name" placeholder="Your name (optional)" style="max-width:340px;margin-bottom:18px">
+<div class="chips" id="fields"></div></div>
+</section>
+
+<section id="rate">
+<div class="tag">Step 2</div><h2>Rate your <b class="g">skills</b></h2>
+<p class="sub">Click a skill to change its level: none, beginner, intermediate, advanced.</p>
+<div class="card"><div class="chips" id="skills"></div><p class="hint">Not signed in: your answers stay in this browser. Signed in: they are saved to your account.</p></div>
+</section>
+
+<section id="matches">
+<div class="tag">Step 3</div><h2>Your best <b class="g">career matches</b></h2>
+<p class="sub">Score = sum of (importance × your level ÷ 3) divided by total importance. Click a career to analyse it.</p>
+<div class="grid" id="careers"></div>
+</section>
+
+<section id="gap">
+<div class="tag">Step 4</div><h2>Skill gap for <b class="g" id="gName">your career</b></h2>
+<div class="row">
+<div class="card"><h3>Match: <span class="g" id="gScore"></span></h3><div class="bar"><div id="gBar"></div></div><ul class="gap" id="gapList"></ul></div>
+<div class="card" style="text-align:center"><h3>Skill radar</h3><svg id="radar" viewBox="0 0 300 300" style="max-width:340px;width:100%"></svg><p class="hint">Dashed = what the career needs. Filled = what you have.</p></div>
+</div>
+</section>
+
+<section id="roadmap">
+<div class="tag">Step 5</div><h2>Your <b class="g">roadmap</b></h2>
+<div class="card"><b id="pTxt">0% complete</b><div class="bar"><div id="pBar"></div></div><div id="phases"></div></div>
+</section>
+
+<section id="interview">
+<div class="tag">Step 6</div><h2>Interview <b class="g">practice</b></h2>
+<p class="sub">Rubric: keyword coverage 60, structure 25, length 15.</p>
+<div class="card"><p id="question" style="margin-bottom:12px;font:600 18px Sora"></p>
+<textarea id="answer" rows="5" placeholder="Type your answer here…"></textarea>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="check">Get feedback</button><button class="btn o" id="nextQ">New question</button></div>
+<div class="fb" id="fb"></div><div class="hist" id="hist"></div></div>
+</section>
+
+<section id="report">
+<div class="tag">Step 7</div><h2>Career <b class="g">report</b></h2>
+<div class="card" id="reportBox"></div>
+<p style="margin-top:18px" class="noprint"><button class="btn" onclick="window.print()">Print / save as PDF</button></p>
+</section>
+<footer>CareerPath AI · Guiding every student toward the right career</footer>
+
+<script>
+const LV=['None','Beginner','Intermediate','Advanced'];
+const QS=[
+{q:'Tell me about yourself.',k:['education','project','skills','goal','learn','team']},
+{q:'Why do you want to work in this career?',k:['interest','passion','skills','growth','contribute','learn']},
+{q:'Describe a challenge you faced and how you solved it.',k:['situation','problem','action','result','team','learned']},
+{q:'What are your strengths and weaknesses?',k:['strength','example','weakness','improve','working','learning']},
+{q:'Where do you see yourself in five years?',k:['grow','skills','goal','responsibility','learn','contribute']}];
+let S={name:'',field:'',career:'',lv:{},done:{},hist:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('cpai2')||'{}'))}catch(e){}
+let CAR={},SK=[],MATCH=[],GAP=null,cq=null;
+const $=id=>document.getElementById(id);
+let USER=null,pushT=null,mode='login';
+const save=()=>{try{localStorage.setItem('cpai2',JSON.stringify(S))}catch(e){}
+if(USER){clearTimeout(pushT);pushT=setTimeout(push,800)}};
+async function push(){try{await fetch('/api/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:S})})}catch(e){}}
+async function pullState(){
+try{const r=await fetch('/api/progress');if(!r.ok)return;const d=await r.json();
+if(d.state){S={name:'',field:'',career:'',lv:{},done:{},hist:[],...d.state};try{localStorage.setItem('cpai2',JSON.stringify(S))}catch(e){}
+$('name').value=S.name;histDraw()}else{push()}}catch(e){}}
+async function authCall(url,body){
+try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+return {ok:r.ok,data:await r.json()}}catch(e){return {ok:false,data:{error:'Could not reach the server.'}}}}
+function renderAcct(msg){
+const a=$('acct');$('hi').textContent=USER?'Hi, '+(USER.name||USER.email.split('@')[0]):'';
+if(USER){const who=(USER.name||USER.email.split('@')[0]).replace(/[<>&"]/g,'');
+a.innerHTML=`<h3 style="font-size:22px">Welcome, <span class="g">${who}</span>! 👋</h3><p class="hint" style="margin-top:4px">Signed in as ${USER.email.replace(/[<>&"]/g,'')}. Your skills, roadmap and interview scores are saved to your account.</p><div class="links"><button class="btn o" id="bOut" type="button">Log out</button></div>`;
+$('bOut').onclick=async()=>{await authCall('/api/logout');USER=null;renderAcct()};return}
+const reg=mode=='register';
+a.innerHTML=`<b>${reg?'Create your account':'Log in'}</b><p class="hint" style="margin-top:4px">Optional. Sign in to save your progress on any computer.</p>
+<form id="aForm">${reg?'<input id="aName" placeholder="Your name" autocomplete="name">':''}
+<input id="aEmail" type="email" placeholder="Email" autocomplete="email" required>
+<input id="aPass" type="password" placeholder="Password (min 6 characters)" autocomplete="${reg?'new-password':'current-password'}" required>
+<button class="btn" type="submit">${reg?'Create account':'Log in'}</button></form>
+<div class="msg" id="aMsg">${msg||''}</div>
+<div class="links"><button class="btn o" id="bSwap" type="button">${reg?'I already have an account':'Create a new account'}</button></div>`;
+$('bSwap').onclick=()=>{mode=reg?'login':'register';renderAcct()};
+$('aForm').onsubmit=async e=>{e.preventDefault();
+const body={email:$('aEmail').value,password:$('aPass').value};if(reg)body.name=$('aName').value||$('name').value;
+const r=await authCall(reg?'/api/register':'/api/login',body);
+if(!r.ok){renderAcct(r.data.error||'Something went wrong.');return}
+USER=r.data.user;if(reg&&!S.name&&USER.name){S.name=USER.name;$('name').value=S.name}
+if(reg){push()}else{await pullState()}
+renderAcct();await init()}}
+async function boot(){
+try{const m=await (await fetch('/api/me')).json();USER=m.user}catch(e){}
+if(USER)await pullState();
+renderAcct();await init()}
+const lvl=s=>S.lv[s]||0;
+async function api(url,body){
+try{const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+if(!r.ok)throw new Error(r.status);$('err').style.display='none';return await r.json()}
+catch(e){$('err').style.display='block';throw e}}
+
+async function init(){
+const fs=await api('/api/fields');
+if(!S.field||!fs.includes(S.field))S.field=fs[0];
+$('fields').innerHTML=fs.map(f=>`<button class="chip ${f==S.field?'on':''}" data-f="${f}">${f}</button>`).join('');
+document.querySelectorAll('#fields .chip').forEach(b=>b.onclick=()=>{S.field=b.dataset.f;S.career='';save();
+document.querySelectorAll('#fields .chip').forEach(x=>x.classList.toggle('on',x===b));loadField()});
+await loadField()}
+
+async function loadField(){
+const d=await api('/api/careers/'+encodeURIComponent(S.field));
+CAR=d.careers;SK=d.skills;drawSkills();await refresh()}
+
+function drawSkills(){
+$('skills').innerHTML=SK.map(s=>`<button class="chip l${lvl(s)}" data-s="${s}">${s}<i>${LV[lvl(s)]}</i></button>`).join('');
+document.querySelectorAll('#skills .chip').forEach(c=>c.onclick=()=>{const s=c.dataset.s;S.lv[s]=(lvl(s)+1)%4;save();drawSkills();refresh()})}
+
+async function refresh(){
+MATCH=await api('/api/match',{field:S.field,skills:S.lv});
+if(!MATCH.find(m=>m.career==S.career))S.career=MATCH[0].career;
+$('careers').innerHTML=MATCH.map(m=>`<div class="cc ${m.career==S.career?'sel':''}" data-c="${m.career}"><div class="ring" style="--p:${m.score}"><span>${m.score}%</span></div>
+<div><h3>${m.career}</h3><small><span class="ok">✔ ${m.strong.slice(0,3).join(', ')||'no strong skills yet'}</span></small><small><span class="bad">✖ ${m.improve.join(', ')||'nothing to improve'}</span></small></div></div>`).join('');
+document.querySelectorAll('.cc').forEach(c=>c.onclick=()=>{S.career=c.dataset.c;save();refresh()});
+save();await drawGap()}
+
+async function drawGap(){
+GAP=await api('/api/gap',{career:S.career,skills:S.lv});
+$('gName').textContent=S.career;$('gScore').textContent=GAP.score+'%';$('gBar').style.width=GAP.score+'%';
+$('gapList').innerHTML=GAP.missing.length?GAP.missing.map(m=>`<li><span>${m.skill} <small style="color:var(--mut)">(you: ${LV[m.level]})</small></span><span class="pr">Priority ${m.priority}/5</span></li>`).join(''):'<li>🎉 You meet every requirement for this career.</li>';
+const w=GAP.required,ks=Object.keys(w).sort((a,b)=>w[b]-w[a]).slice(0,6),n=ks.length,R=100;
+const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [150+R*v*Math.cos(a),150+R*v*Math.sin(a)].map(x=>x.toFixed(1)).join(',')};
+let svg='';[.33,.66,1].forEach(f=>svg+=`<polygon points="${ks.map((_,i)=>pt(i,f)).join(' ')}" fill="none" stroke="rgba(255,255,255,.12)"/>`);
+svg+=`<polygon points="${ks.map((k,i)=>pt(i,w[k]/5)).join(' ')}" fill="rgba(255,122,26,.08)" stroke="#ff7a1a" stroke-dasharray="4"/>`;
+svg+=`<polygon points="${ks.map((k,i)=>pt(i,w[k]/5*lvl(k)/3)).join(' ')}" fill="rgba(43,255,136,.25)" stroke="#2bff88" stroke-width="2"/>`;
+ks.forEach((k,i)=>{const [x,y]=pt(i,1.3).split(',');svg+=`<text x="${x}" y="${y}" fill="#8f95b5" font-size="10" text-anchor="middle">${k.length>16?k.slice(0,15)+'…':k}</text>`});
+$('radar').innerHTML=svg;drawRoad();drawReport()}
+
+function tasks(){
+const names=['Phase 1 · Foundations (Weeks 1–3)','Phase 2 · Practice (Weeks 4–6)','Phase 3 · Projects and interviews (Weeks 7–9)'],ph=[[],[],[]];
+const m=GAP.missing,per=Math.max(1,Math.ceil(m.length*3/3));
+m.forEach((x,i)=>[`Learn the basics of ${x.skill}`,`Practise ${x.skill} with small exercises`,`Use ${x.skill} in a mini project`].forEach((t,j)=>ph[Math.min(2,j)].push([x.skill,t])));
+return {names,ph}}
+function drawRoad(){
+const {names,ph}=tasks();let total=0,done=0;
+$('phases').innerHTML=ph.map((p,i)=>p.length?`<div class="phase"><h3>${names[i]}</h3>${p.map(([s,t])=>{
+const id=S.career+'|'+t,d=!!S.done[id];total++;if(d)done++;
+return `<label class="task ${d?'done':''}"><input type="checkbox" data-id="${id}" ${d?'checked':''}><span>${t}</span><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('learn '+s+' for beginners')}">resource ↗</a></label>`}).join('')}</div>`:'').join('')||'<p>No gaps left. Focus on projects and interviews!</p>';
+const pc=total?Math.round(done/total*100):100;$('pTxt').textContent=pc+'% complete';$('pBar').style.width=pc+'%';
+document.querySelectorAll('.task input').forEach(c=>c.onchange=()=>{S.done[c.dataset.id]=c.checked;save();drawRoad();drawReport()})}
+
+function pickQ(){cq=QS[Math.floor(Math.random()*QS.length)];$('question').textContent=cq.q;$('answer').value='';$('fb').style.display='none'}
+function histDraw(){$('hist').innerHTML=S.hist.length?'<b>Practice history</b>'+S.hist.slice(-5).reverse().map(h=>`<div>${h.s}/100 · ${h.d} · ${h.q}</div>`).join(''):''}
+$('check').onclick=()=>{
+const a=$('answer').value.trim(),low=a.toLowerCase(),words=a.split(/\s+/).filter(Boolean).length;if(!words)return;
+const hit=cq.k.filter(k=>low.includes(k)),miss=cq.k.filter(k=>!low.includes(k));
+const kw=Math.round(hit.length/cq.k.length*60);
+const st=Math.min(25,(/(because|for example|e\.g\.|such as)/.test(low)?10:0)+(/(first|then|finally|also|however)/.test(low)?8:0)+(a.split(/[.!?]/).length>2?7:0));
+const len=Math.min(15,Math.round(words/40*15)),tot=kw+st+len;
+$('fb').style.display='block';
+$('fb').innerHTML=`<b>Score: ${tot}/100</b> (keywords ${kw}/60 · structure ${st}/25 · length ${len}/15)<br><span class="ok">Covered:</span> ${hit.join(', ')||'none'}<br><span class="bad">Missing:</span> ${miss.join(', ')||'none'}<br>Tip: give a short answer, an example, then the result.`;
+S.hist.push({q:cq.q.slice(0,28),s:tot,d:new Date().toLocaleDateString()});save();histDraw();drawReport()};
+$('nextQ').onclick=pickQ;
+
+function drawReport(){
+if(!GAP)return;
+const t=tasks().ph.flat(),dn=t.filter(([s,x])=>S.done[S.career+'|'+x]).length;
+const have=Object.keys(S.lv).filter(k=>S.lv[k]>0).map(k=>`${k} (${LV[S.lv[k]]})`).join(', ')||'none selected';
+$('reportBox').innerHTML=`<h3>${S.name||'Student'}: Career Report</h3><p style="margin-top:10px"><b>Field:</b> ${S.field}</p>
+<p><b>Skills:</b> ${have}</p><p><b>Best match:</b> ${MATCH[0].career} (${MATCH[0].score}%)</p>
+<p><b>Top 3:</b> ${MATCH.slice(0,3).map(m=>m.career+' '+m.score+'%').join(' · ')}</p>
+<p><b>Chosen career:</b> ${S.career} (${GAP.score}%)</p><p><b>Missing skills:</b> ${GAP.missing.map(m=>m.skill).join(', ')||'none'}</p>
+<p><b>Roadmap:</b> ${dn}/${t.length} tasks done</p><p><b>Interview sessions:</b> ${S.hist.length}</p><p class="hint">Generated on ${new Date().toLocaleDateString()}</p>`}
+
+$('name').value=S.name;$('name').oninput=e=>{S.name=e.target.value;save();drawReport()};
+pickQ();histDraw();boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerPath AI – The Future of Careers is Built on Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030305;--or:#ff7a1a;--gr:#2bff88;--bl:#19b8ff;--txt:#f1f3ff;--mut:#8f95b5;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Sora,sans-serif}
+a{color:inherit;text-decoration:none}
+.g{background:linear-gradient(90deg,var(--or),var(--gr) 55%,var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 6vw;background:linear-gradient(#030305e6,transparent);backdrop-filter:blur(6px)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:4px;background:conic-gradient(var(--or),var(--gr),var(--bl),var(--or));box-shadow:0 0 18px var(--gr);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--txt)}
+.btn{display:inline-block;padding:13px 28px;border-radius:99px;font:600 14px Sora;transition:.3s;cursor:pointer;border:1px solid transparent}
+.b1{background:var(--bl);color:#00131c;box-shadow:0 0 30px -4px var(--bl)}
+.b1:hover{transform:translateY(-3px);box-shadow:0 0 50px 0 var(--bl)}
+.b2{background:#000;border-color:rgba(255,255,255,.35);color:#fff}
+.b2:hover{border-color:var(--or);box-shadow:0 0 30px -6px var(--or)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+background:radial-gradient(ellipse at 50% 35%,#0b2a3a 0%,#06101a 40%,#030305 75%)}
+.stage{position:absolute;inset:0;perspective:1100px;transition:transform .2s;transform-style:preserve-3d}
+.cube{position:absolute;transform-style:preserve-3d;animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -26px}}
+.cube>div{position:absolute;inset:0;transform-style:preserve-3d;animation:rot 18s linear infinite}
+@keyframes rot{to{transform:rotateX(360deg) rotateY(360deg)}}
+.f{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--s)*.26) Sora;color:#fff;
+border:1px solid var(--c);background:
+linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,transparent),rgba(0,0,0,.55)),
+repeating-linear-gradient(0deg,transparent 0 9px,color-mix(in srgb,var(--c) 22%,transparent) 9px 10px),
+repeating-linear-gradient(90deg,transparent 0 9px,color-mix(in srgb,var(--c) 22%,transparent) 9px 10px);
+box-shadow:inset 0 0 30px color-mix(in srgb,var(--c) 55%,transparent),0 0 24px color-mix(in srgb,var(--c) 40%,transparent);text-shadow:0 0 14px var(--c)}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-8%;height:46%;transform:perspective(500px) rotateX(68deg);transform-origin:bottom;
+background:repeating-linear-gradient(90deg,rgba(25,184,255,.35) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(255,122,26,.3) 0 1px,transparent 1px 70px);
+-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%);animation:grid 4s linear infinite}
+@keyframes grid{to{background-position:0 70px,0 70px}}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,#030305 95%);pointer-events:none}
+.ht{position:relative;z-index:5;padding:0 6vw;max-width:1000px}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:7px 18px;border-radius:99px;font-size:13px;color:var(--mut);margin-bottom:28px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 12px var(--gr);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-weight:300;font-size:clamp(38px,6.4vw,78px);letter-spacing:-2px;line-height:1.08;text-shadow:0 0 40px rgba(0,0,0,.8)}
+.hero h1 b{font-weight:800}
+.hero p{color:#b9bfdc;font-size:18px;max-width:600px;margin:24px auto 36px}
+.cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.scroll{position:absolute;bottom:26px;left:50%;translate:-50% 0;z-index:5;width:22px;height:36px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
+.scroll::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gr);animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(12px);opacity:0}}
+
+/* TICKER */
+.tick{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:#05060b}
+.tick div{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite;font:600 15px Sora;color:var(--mut);white-space:nowrap}
+.tick span::before{content:"◆ ";color:var(--or)}
+.tick span:nth-child(3n+2)::before{color:var(--gr)}.tick span:nth-child(3n)::before{color:var(--bl)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:110px 6vw;max-width:1250px;margin:auto}
+.tag{font:600 12px Sora;letter-spacing:3px;text-transform:uppercase;color:var(--or)}
+h2{font-weight:300;font-size:clamp(30px,4.4vw,54px);letter-spacing:-1.5px;margin:10px 0 14px;line-height:1.12}
+h2 b{font-weight:800}
+.sub{color:var(--mut);max-width:560px;margin-bottom:50px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}}@media(max-width:600px){.bento{grid-template-columns:1fr}}
+.cd{--c:var(--bl);position:relative;padding:30px;border-radius:24px;background:#0a0b12;border:1px solid var(--line);overflow:hidden;transition:.35s}
+.cd::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x,50%) var(--y,0),color-mix(in srgb,var(--c) 28%,transparent),transparent 60%);opacity:0;transition:.3s}
+.cd:hover{border-color:var(--c);transform:translateY(-6px)}.cd:hover::before{opacity:1}
+.cd>*{position:relative}
+.cd .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:20px;background:color-mix(in srgb,var(--c) 18%,#000);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);box-shadow:0 0 24px -4px var(--c)}
+.cd h3{font-size:19px;margin-bottom:8px}.cd p{color:var(--mut);font-size:14px}
+.cd.w2{grid-column:span 2}@media(max-width:600px){.cd.w2{grid-column:auto}}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;position:relative}
+.st{padding-top:30px;border-top:2px solid var(--c);position:relative}
+.st::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
+.st small{font:800 54px Sora;color:transparent;-webkit-text-stroke:1px var(--c);opacity:.8}
+.st h3{margin:6px 0}.st p{color:var(--mut);font-size:14px}
+
+/* DEMO */
+.demo{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:44px;border-radius:32px;border:1px solid var(--line);background:linear-gradient(135deg,#0a0d16,#06070c);position:relative;overflow:hidden}
+.demo::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:var(--or);filter:blur(140px);opacity:.25}
+@media(max-width:850px){.demo{grid-template-columns:1fr}}
+.ch{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ch button{font:500 14px Inter;color:var(--txt);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:9px 18px;border-radius:99px;cursor:pointer;transition:.25s}
+.ch button.on{background:var(--gr);color:#00200f;border-color:var(--gr);box-shadow:0 0 22px -2px var(--gr)}
+.rg{--p:0;position:relative;width:min(280px,70vw);aspect-ratio:1;margin:auto;border-radius:50%;background:conic-gradient(var(--or),var(--gr),var(--bl) calc(var(--p)*1%),rgba(255,255,255,.07) 0);display:grid;place-items:center;transition:.5s;box-shadow:0 0 60px -10px var(--bl)}
+.rg div{width:84%;height:84%;border-radius:50%;background:#05060b;display:grid;place-items:center;text-align:center}
+.rg b{font:800 56px Sora;display:block;line-height:1}.rg span{font-size:13px;color:var(--mut)}
+
+/* STATS + CTA */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:center}
+.stats b{font:800 52px Sora}.stats span{display:block;color:var(--mut);font-size:14px}
+.end{text-align:center;padding:100px 6vw;margin:40px 6vw 0;border-radius:36px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,rgba(25,184,255,.28),transparent 60%),#07080e}
+.end h2{max-width:760px;margin-inline:auto}
+footer{text-align:center;padding:50px;color:var(--mut);font-size:13px}
+.rv{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="#"><i></i>CareerPath<span class="g">AI</span></a>
+<ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#demo">Live demo</a></li></ul>
+<a class="btn b1" href="app.html">Launch app</a>
+</nav>
+
+<header class="hero" id="hero">
+<div class="stage" id="stage"></div>
+<div class="floor"></div><div class="vig"></div>
+<div class="ht">
+<div class="pill"><b></b> Career guidance for every student, in every field</div>
+<h1>The Future of <b class="g">Careers</b><br>is Built on <b>Skills</b></h1>
+<p>Whatever you study, discover the careers that fit you, see exactly which skills you are missing, and follow a roadmap that gets you interview ready.</p>
+<div class="cta"><a class="btn b1" href="app.html">Discover my path</a><a class="btn b2" href="#demo">Watch it work</a></div>
+</div>
+<div class="scroll"></div>
+</header>
+
+<div class="tick"><div id="tk"></div></div>
+
+<section id="features">
+<div class="tag rv">Platform</div>
+<h2 class="rv">Everything for your <b class="g">first step into any career</b></h2>
+<p class="sub rv">Nine connected modules take you from "what should I become?" to "I am ready to apply", whatever your degree.</p>
+<div class="bento" id="bento"></div>
+</section>
+
+<section id="how">
+<div class="tag rv">Process</div>
+<h2 class="rv">Three steps to <b class="g">clarity</b></h2>
+<p class="sub rv">No guesswork. Every score comes from a transparent formula you can inspect.</p>
+<div class="steps">
+<div class="st rv" style="--c:var(--or)"><small>01</small><h3>Map your skills</h3><p>Choose your field of study and rate your skills from beginner to advanced.</p></div>
+<div class="st rv" style="--c:var(--gr)"><small>02</small><h3>See your match</h3><p>Get weighted scores for careers in your field, with the reasons shown for each one.</p></div>
+<div class="st rv" style="--c:var(--bl)"><small>03</small><h3>Close the gap</h3><p>Follow a phased weekly roadmap and practise interview answers with a clear rubric.</p></div>
+</div>
+</section>
+
+<section id="demo">
+<div class="tag rv">Live demo</div>
+<h2 class="rv">Tap skills. <b class="g">Watch your score move.</b></h2>
+<div class="demo rv">
+<div><h3 style="font-size:22px">Sample career match</h3><p style="color:var(--mut);font-size:14px;margin-top:8px">Pick a field, then tap the skills you already have.</p><div class="ch" id="fch"></div><div class="ch" id="dch"></div></div>
+<div class="rg" id="rg"><div><p><b id="rv">0%</b><span>skill match</span></p></div></div>
+</div>
+</section>
+
+<section>
+<div class="stats">
+<div class="rv"><b class="g">All</b><span>Study fields</span></div>
+<div class="rv"><b class="g">Any</b><span>Degree level</span></div>
+<div class="rv"><b class="g">9</b><span>Connected modules</span></div>
+<div class="rv"><b class="g">0</b><span>Black-box scores</span></div>
+</div>
+</section>
+
+<div class="end rv">
+<div class="tag">Ready?</div>
+<h2>Your next role starts with <b class="g">one honest look</b> at your skills</h2>
+<p class="sub" style="margin:0 auto 34px">Free to use. Your data stays in your own browser.</p>
+<a class="btn b1" href="app.html">Start my analysis</a>
+</div>
+<footer>CareerPath AI · Guiding every student toward the right career</footer>
+
+<script>
+/* 3D neon cubes */
+const COL=['#ff7a1a','#2bff88','#19b8ff'];
+const CUBES=[[6,18,90,'Tech'],[24,8,70,'Law'],[40,4,56,'Art'],[62,6,64,'Med'],[80,12,96,'Biz'],[90,34,60,'Edu'],[2,48,66,'Eng'],[14,66,110,'Design'],[76,62,104,'Sci'],[56,72,60,'Fin'],[30,76,50,'HR'],[92,70,56,'Arch']];
+const stage=document.getElementById('stage');
+CUBES.forEach(([x,y,s,t],i)=>{
+const c=COL[i%3],d=document.createElement('div');d.className='cube';
+d.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s}px;--s:${s}px;--c:${c};animation-delay:${-i*.9}s;animation-duration:${6+i%4}s`;
+const T=['','rotateY(180deg)','rotateY(90deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)'];
+d.innerHTML='<div style="animation-duration:'+(14+i*2)+'s;animation-direction:'+(i%2?'reverse':'normal')+'">'+T.map((r,k)=>`<span class="f" style="transform:${r} translateZ(${s/2}px)">${k<2?t:''}</span>`).join('')+'</div>';
+stage.appendChild(d)});
+const hero=document.getElementById('hero');
+hero.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;stage.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});
+
+/* ticker */
+const SK=['Engineering','Medicine','Business','Law','Design','Education','Finance','Science','Marketing','Architecture','Arts','Public Service'];
+document.getElementById('tk').innerHTML=[...SK,...SK].map(s=>`<span>${s}</span>`).join('');
+
+/* feature cards */
+const F=[['👤','Student Profile','Skills, education, projects and certifications in one place.','var(--bl)',''],
+['🎯','Role Recommendations','Careers in your field ranked by weighted skill match, with reasons you can read.','var(--or)','w2'],
+['📉','Skill Gap Analysis','Missing skills ranked by importance, plus a radar chart.','var(--gr)',''],
+['🗺️','Learning Roadmap','Phased weekly tasks generated from your gaps, with progress tracking.','var(--bl)',''],
+['🎤','Interview Practice','Answer questions and get keyword and structure feedback.','var(--or)',''],
+['⚖️','Role Comparison','Put two career paths side by side and decide with data.','var(--gr)','w2'],
+['📄','Resume Check','Compare resume keywords against your target role.','var(--bl)',''],
+['📊','Readiness Dashboard','Match score, learning and interview progress at a glance.','var(--or)',''],
+['🧾','Career Report','One printable summary of your whole journey.','var(--gr)','']];
+const bento=document.getElementById('bento');
+bento.innerHTML=F.map(f=>`<div class="cd rv ${f[4]}" style="--c:${f[3]}"><div class="ic">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+bento.querySelectorAll('.cd').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
+/* live demo */
+const FD={Engineering:{Maths:5,'Problem solving':5,'Technical drawing':4,Programming:4,Teamwork:3},
+Healthcare:{Biology:5,Empathy:5,'Attention to detail':4,Communication:4,Teamwork:3},
+Business:{Communication:5,Leadership:4,'Finance basics':4,Negotiation:4,Spreadsheets:3},
+Design:{Creativity:5,'Design tools':5,'Visual thinking':4,Presentation:4,Research:3},
+Education:{'Subject knowledge':5,Communication:5,Patience:4,Planning:4,Technology:3},
+Law:{Research:5,Writing:5,'Critical thinking':5,Ethics:4,'Public speaking':3}};
+let fld='Engineering',on=new Set();
+const fch=document.getElementById('fch'),dch=document.getElementById('dch');
+function upd(){const w=FD[fld];let g=0,t=0;for(const k in w){t+=w[k];if(on.has(k))g+=w[k]}
+const p=Math.round(g/t*100);document.getElementById('rg').style.setProperty('--p',p);document.getElementById('rv').textContent=p+'%'}
+function skills(){on.clear();dch.innerHTML='';Object.keys(FD[fld]).forEach(k=>{const b=document.createElement('button');b.textContent=k;
+b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);b.classList.toggle('on');upd()};dch.appendChild(b)});upd()}
+Object.keys(FD).forEach(f=>{const b=document.createElement('button');b.textContent=f;if(f==fld)b.classList.add('on');
+b.onclick=()=>{fld=f;[...fch.children].forEach(c=>c.classList.toggle('on',c===b));skills()};fch.appendChild(b)});
+skills();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
